@@ -1,7 +1,6 @@
-from django.contrib import admin
-from django.urls import path, include
+from django.urls import path
+from articles.views import articles_list
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('articles.urls')),  # Добавьте эту строку, если её нет
+    path('', articles_list, name='articles'),
 ]

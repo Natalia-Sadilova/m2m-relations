@@ -15,5 +15,3 @@ class Scope(models.Model):
     tag = models.ForeignKey(Tag, on_delete=models.CASCADE)
     is_main = models.BooleanField(default=False)
     
-    class Meta:
-        ordering = ['-is_main', 'tag__name']

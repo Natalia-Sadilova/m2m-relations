@@ -9,8 +9,9 @@ class ScopeInlineFormset(BaseInlineFormSet):
     def clean(self):
         main_count = 0
         for form in self.forms:
-            if form.cleaned_data and form.cleaned_data.get('is_main'):
-                main_count += 1
+            if form.cleaned_data and not form.cleaned_data.get('DELETE', False):
+                if form.cleaned_data.get('is_main'):
+                    main_count += 1
         
         if main_count != 1:
             raise ValidationError('Должен быть один и только один основной раздел')
@@ -19,6 +20,7 @@ class ScopeInlineFormset(BaseInlineFormSet):
 class ScopeInline(admin.TabularInline):
     model = Scope
     formset = ScopeInlineFormset
+    ordering = ['-is_main', 'tag__name']
 
 
 @admin.register(Article)
